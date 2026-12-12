@@ -1276,7 +1276,7 @@ function newRun(py){const cp=0;removeDoor();clearCrash();clearFinale();if(heli){
  obs:[],items:[],shots:[],proj:[],tels:[],boss:null,slow:0,mag:0,turbo:0,shake:0,t:0,dead:0,nextObs:py-30,nextCoin:py-20,nextPU:py-80,endT:0,wT:2,en:0,dv:0,diveT:0,cine:0,debris:[],lines:[],shocks:[],bossFall:0,arena:0,wox:0,woz:0,nextFall:5,dodge:0,dcd:0,spin:0,tumble:0};
  G.best0=S.best;S.st.jumps++;pitBottom=-1e9;placeSegs(py);makePlayer();player.position.set(0,py,0);}
 function clearRun(){removeDoor();hideTut();hideClouds();outside.position.y=0;if(G&&G.hj){kill(G.hj.jet);G.hj=null;}clearCrash();clearFinale();if(heli){kill(heli);heli=null;}if(G&&G.rk)G.rk.forEach(r=>kill(r.m));if(G&&G.freed)G.freed.forEach(f=>kill(f.bo));if(petM){kill(petM);petM=null;}if(!G)return;[...G.obs,...G.items,...G.shots,...G.proj,...G.tels].forEach(o=>{if(o.m)kill(o.m);if(o.w)kill(o.w);if(o.beam)kill(o.beam);});if(G.boss){kill(G.boss.o);if(G.boss.ret)kill(G.boss.ret);if(G.boss.lunge)kill(G.boss.lunge.w);}(G.debris||[]).forEach(d=>kill(d.m));(G.lines||[]).forEach(L=>{kill(L.m);if(L.sec)kill(L.sec);});(G.shocks||[]).forEach(q=>{kill(q.m);kill(q.safe);});G.lines=[];G.shocks=[];G.wind=null;G.debris=[];G.boss=null;G.obs=[];G.items=[];G.shots=[];G.proj=[];G.tels=[];}
-function hurt(){const g=G;if(g.dodge>0&&!g.dead){if(!g.dpop){g.dpop=1;popAt(player.position,'התחמקת!','#7dd3fc',26);}return;}if(g.inv>0||g.turbo>0||g.dead||g.endT)return;
+function hurt(){const g=G;if(g.inv>0||g.turbo>0||g.dead||g.endT)return;
  if(g.tut){g.inv=1.3;g.tumble=1;g.shake=.5;sfx.hurt();burst(player.position,0xff4d6d,18,8);popAt(player.position,'אאוץ׳! (באימון לא מאבדים לב)','#ff8080',22);return;}
  if(g.shield>0){g.shield--;g.inv=1;sfx.shield();burst(player.position,0x7dd3fc,18,8);return;}
  g.lives--;anim($('hHearts'),'hshake');if(g.boss)g.bossHurt=1;g.inv=1.6;g.shake=.6;g.sq=1;g.tumble=1;sfx.hurt();burst(player.position,0xff4d6d,22,9);flash(.35,'#ff2040');try{vib(80);}catch(e){}
@@ -1376,7 +1376,7 @@ function jetsAI(b,P,from,near,pang){const g=G,al=b.g.userData.jets.filter(j=>j.v
  if(b.a2<=0){lineTel({a:rnd(0,Math.PI),off:rnd(-3,3),warn:2,dur:.6,w:1,col:0xffa020});b.a2=6.5;b.atk=1;sfx.charge();popAt(player.position,'צרור יריות!','#ffc070',24);}
  if(b.a3<=0){for(let k=0;k<3;k++){const q=k?near(5):P;tel('laser',q[0],q[1],1.5+k*.25,.4,1.1);}b.a3=8.5;b.atk=1;sfx.beep();popAt(player.position,'הפצצה!','#ff9070',24);}}
 const TUT_MSG={1:['שלב אימון!','נופלים בשמיים — בואו נלמד לשחק לפני הבור'],2:['זזים!','גררו את האצבע על המסך (במחשב: חיצים / WASD)'],3:['אוספים מטבעות!','עופו דרך המטבעות — בחנות קונים איתם שדרוגים'],
- 4:['נזהרים מעננים סוערים!','זוזו הצידה — הברקים שלהם פוגעים בכם'],5:['סיבוב התחמקות!','לחיצה כפולה מהירה (במחשב: רווח) — בזמן הסיבוב אי אפשר להיפגע'],6:['צלילה!','2 אצבעות על המסך (במחשב: Shift) — נופלים מהר ומקבלים מטבעות ×2'],
+ 4:['נזהרים מעננים סוערים!','זוזו הצידה — הברקים שלהם פוגעים בכם'],5:['סיבוב התחמקות!','לחיצה כפולה מהירה (במחשב: רווח) — הדמות קופצת מהר הצידה וחומקת ממכשולים'],6:['צלילה!','2 אצבעות על המסך (במחשב: Shift) — נופלים מהר ומקבלים מטבעות ×2'],
  7:['כוח מיוחד!','הפס התמלא — לחצו על כפתור "כוח" (במחשב: E). הוא מפוצץ הכל!'],8:['קרבות בוסים!','הבוסים לא נפגעים ממכות — תפסו את הנשקים הזוהרים והם עפים על הבוס!'],10:['כל הכבוד!','אבל... משהו מתקרב מהר מאוד...']};
 function tutMsg(a,b2){const e=$('tut');e.querySelector('b').textContent=a;e.querySelector('i').textContent=b2||'';e.classList.add('on');}
 function hideTut(){const e=$('tut');if(e)e.classList.remove('on');}
@@ -2043,7 +2043,7 @@ cv.addEventListener('pointerdown',e=>{aInit();if(mode==='crash'&&D&&D.t>.8){D.sk
 cv.addEventListener('pointermove',e=>{if(!drag||mode!=='play'||!G||e.pointerId!==drag.id)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!drag.moved&&Math.hypot(dx,dy)>10){drag.moved=true;drag.p0={x:G.px,z:G.pz};drag.sx=e.clientX;drag.sy=e.clientY;return;}
  if(drag.moved){G.tx=drag.p0.x+dx*drag.kx*1.6;G.tz=drag.p0.z+dy*drag.kz*1.6;}});
 let lastTap=0;
-function dodge(){const g=G;if(!g||g.dead||g.dcd>0||mode!=='play')return;g.spin=1;g.dodge=.3;g.dcd=2;const v=Math.hypot(g.vx,g.vz);let dx=g.vx/(v||1),dz=g.vz/(v||1);if(v<3){dx=g.px>0?-1:1;dz=0;}
+function dodge(){const g=G;if(!g||g.dead||g.dcd>0||mode!=='play')return;g.spin=1;g.dodge=.3;g.dcd=1.1;const v=Math.hypot(g.vx,g.vz);let dx=g.vx/(v||1),dz=g.vz/(v||1);if(v<3){dx=g.px>0?-1:1;dz=0;}
  g.spinDir=dx>0?-1:1;g.vx+=dx*26;g.vz+=dz*26;g.tx=clamp(g.px+dx*4.5,-PLR,PLR);g.tz=clamp(g.pz+dz*4.5,-PLR,PLR);sfx.whoosh();mProg('spin',1);S.st.spins++;popAt(player.position,'סיבוב!','#7dd3fc',24);
  for(let i=0;i<14;i++)emit(TX.glow,0xdff4ff,g.px+rnd(-1,1),g.py+rnd(-.5,.5),g.pz+rnd(-1,1),-dx*8+rnd(-2,2),rnd(0,2),-dz*8+rnd(-2,2),.4,.5,.1,true);}
 function endDrag(){if(drag&&!drag.moved&&!drag.multi&&mode==='play'&&G){const now=performance.now();if(now-lastTap<330){dodge();lastTap=0;}else{lastTap=now;if(drag.tap){G.tx=drag.tap.x;G.tz=drag.tap.z;}}}drag=null;}

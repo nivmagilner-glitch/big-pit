@@ -1,0 +1,16 @@
+{
+  "name": "הבור הגדול",
+  "short_name": "הבור הגדול",
+  "description": "קופצים לבור, מתחמקים ומביסים 8 בוסים ענקיים",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#140c1f",
+  "theme_color": "#140c1f",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

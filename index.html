@@ -183,6 +183,7 @@ body.cine #bars i{height:12vh}
   <button id="bW2" class="btn" style="display:none;background:linear-gradient(#ff7a40,#c0301a);color:#fff">למנהרה המסוכנת</button>
   <div class="row"><button id="bShop" class="btn alt">חנות</button><button id="bSnd" class="btn alt">צליל: פועל</button><button id="bVib" class="btn alt">רטט: פועל</button></div>
   <div class="row"><button id="bCards" class="btn alt">קלפי בוסים</button><button id="bStats" class="btn alt">הסטטיסטיקות שלי</button><button id="bHelp" class="btn alt">איך משחקים</button></div>
+  <div class="row"><button id="bInstall" class="btn" style="display:none;background:linear-gradient(#4ade80,#16a34a);color:#06280f;box-shadow:0 5px 0 #0b5a26">התקן כאפליקציה</button></div>
   <div class="row"><button id="bWipe" class="btn ghost">איפוס התקדמות</button></div>
  </div>
 </div>
@@ -197,6 +198,17 @@ body.cine #bars i{height:12vh}
  <div class="card">
   <div class="shead"><h2>הסטטיסטיקות שלי</h2><button id="bStatsX" class="btn alt">סגירה</button></div>
   <div id="stGrid" class="sgrid"></div>
+ </div>
+</div>
+<div id="inst" class="ov dim">
+ <div class="card">
+  <h2>התקנה באייפון</h2>
+  <div class="hw">
+   <div class="hi"><svg viewBox="0 0 64 64"><rect x="16" y="26" width="32" height="30" rx="5" fill="none" stroke="#7dd3fc" stroke-width="4"/><path d="M32 40V8m-10 10 10-10 10 10" stroke="#7dd3fc" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1. לוחצים על "שיתוף"</b><span>הכפתור עם הריבוע והחץ למעלה, בתחתית המסך של Safari.</span></div></div>
+   <div class="hi"><svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="9" fill="none" stroke="#ffc93c" stroke-width="4"/><path d="M32 22v20M22 32h20" stroke="#ffc93c" stroke-width="5" stroke-linecap="round"/></svg><div><b>2. בוחרים "הוסף למסך הבית"</b><span>אם לא רואים אותו, גוללים קצת למטה ברשימה.</span></div></div>
+   <div class="hi"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#4ade80"/><path d="M21 33l8 8 15-17" stroke="#06280f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>3. לוחצים "הוסף"</b><span>האייקון של העכביש יופיע במסך הבית. פותחים אותו כמו אפליקציה.</span></div></div>
+  </div>
+  <div class="row"><button id="bInstX" class="btn alt">הבנתי</button></div>
  </div>
 </div>
 <div id="help" class="ov dim">
@@ -1788,7 +1800,7 @@ function onLand(){const d=D,th=d.th,U=d.U,F=d.F;try{vib(th>=3?400:120);}catch(e)
  if(th===4){setTimeout(()=>{sfx.boom();sfx.bossHit();d.shake=.7;flash(.5,'#ff8af0');burst(V(0,F+2,0),0xff4fd8,50,14,1.4);burst(V(0,F+2,0),0x5ef0ff,30,10,1.2,TX.star);try{vib(350);}catch(e){}},850);}}
 
 /* ================= flow & UI ================= */
-const ovs=['menu','shop','over','pause','cards','help','stats'];
+const ovs=['menu','shop','over','pause','cards','help','stats','inst'];
 function show(id){ovs.forEach(o=>$(o).classList.toggle('on',o===id));}
 function refreshMenu(){$('mCoins').textContent=S.coins;$('mBest').textContent=S.best;$('bSnd').textContent='צליל: '+(S.mute?'כבוי':'פועל');vibTxt();
  misInit();$('mMis').innerHTML='<b>משימות</b>'+S.ms.map(m=>{const tg=misTarget(m.id,S.ml[m.id]||0);return`<div class="mi"><span class="rw"><span class="coinI"></span>${misReward(m.id)}</span>${misText(m.id)} (${Math.min(Math.floor(m.p),tg)}/${tg})<div class="bar"><i style="width:${Math.min(100,m.p/tg*100)}%"></i></div></div>`;}).join('');
@@ -1826,6 +1838,16 @@ function toggleVib(){S.vib=S.vib===false;store();vibTxt();sfx.click();vib(60);}
 $('bVib').onclick=toggleVib;$('bPVib').onclick=toggleVib;
 $('bStats').onclick=()=>{aInit();sfx.click();renderStats();show('stats');};
 $('bStatsX').onclick=()=>{sfx.click();show('menu');};
+/* install as an app: Android/Chrome gets the real install window, iPhone gets the steps */
+let instEv=null;const APPMODE=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instBtn(){$('bInstall').style.display=!APPMODE&&(instEv||IOS)?'':'none';}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instBtn();});
+addEventListener('appinstalled',()=>{instEv=null;instBtn();toast('המשחק הותקן! פותחים אותו מהאייקון');});
+$('bInstall').onclick=async()=>{aInit();sfx.click();if(instEv){const ev=instEv;instEv=null;ev.prompt();try{await ev.userChoice;}catch(e){}instBtn();}else show('inst');};
+$('bInstX').onclick=()=>{sfx.click();show('menu');};
+instBtn();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 function renderStats(){const s=S.st,m=Math.floor(s.time/60),h=Math.floor(m/60),C=S.cards||{},cards=CARD_ORDER.filter(i=>C[i]).length;
  const rows=[[s.jumps,'קפיצות'],[S.best+' מ׳','העומק הכי גדול'],[s.coins,'מטבעות שנאספו'],[s.bestRun,'הכי הרבה מטבעות בקפיצה אחת'],[h?h+':'+String(m%60).padStart(2,'0')+' ש׳':m+' דק׳','זמן משחק'],[s.bosses,'בוסים שהובסו'],[cards+' / '+CARD_ORDER.length,'קלפי בוסים'],[s.spins,'סיבובי התחמקות'],[s.powers,'פעמים כוח מיוחד'],[s.falls,'פעמים נפלת']];
  $('stGrid').replaceChildren(...rows.map(([v,l])=>{const d=document.createElement('div');d.className='st';const b=document.createElement('b');cnt(b,v);const sp=document.createElement('span');sp.textContent=l;d.append(b,sp);return d;}));}

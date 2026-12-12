@@ -2043,7 +2043,7 @@ cv.addEventListener('pointerdown',e=>{aInit();if(mode==='crash'&&D&&D.t>.8){D.sk
 cv.addEventListener('pointermove',e=>{if(!drag||mode!=='play'||!G||e.pointerId!==drag.id)return;const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(!drag.moved&&Math.hypot(dx,dy)>10){drag.moved=true;drag.p0={x:G.px,z:G.pz};drag.sx=e.clientX;drag.sy=e.clientY;return;}
  if(drag.moved){G.tx=drag.p0.x+dx*drag.kx*1.6;G.tz=drag.p0.z+dy*drag.kz*1.6;}});
 let lastTap=0;
-function dodge(){const g=G;if(!g||g.dead||g.dcd>0||mode!=='play')return;g.spin=1;g.dodge=.55;g.dcd=1.1;const v=Math.hypot(g.vx,g.vz);let dx=g.vx/(v||1),dz=g.vz/(v||1);if(v<3){dx=g.px>0?-1:1;dz=0;}
+function dodge(){const g=G;if(!g||g.dead||g.dcd>0||mode!=='play')return;g.spin=1;g.dodge=.3;g.dcd=2;const v=Math.hypot(g.vx,g.vz);let dx=g.vx/(v||1),dz=g.vz/(v||1);if(v<3){dx=g.px>0?-1:1;dz=0;}
  g.spinDir=dx>0?-1:1;g.vx+=dx*26;g.vz+=dz*26;g.tx=clamp(g.px+dx*4.5,-PLR,PLR);g.tz=clamp(g.pz+dz*4.5,-PLR,PLR);sfx.whoosh();mProg('spin',1);S.st.spins++;popAt(player.position,'סיבוב!','#7dd3fc',24);
  for(let i=0;i<14;i++)emit(TX.glow,0xdff4ff,g.px+rnd(-1,1),g.py+rnd(-.5,.5),g.pz+rnd(-1,1),-dx*8+rnd(-2,2),rnd(0,2),-dz*8+rnd(-2,2),.4,.5,.1,true);}
 function endDrag(){if(drag&&!drag.moved&&!drag.multi&&mode==='play'&&G){const now=performance.now();if(now-lastTap<330){dodge();lastTap=0;}else{lastTap=now;if(drag.tap){G.tx=drag.tap.x;G.tz=drag.tap.z;}}}drag=null;}

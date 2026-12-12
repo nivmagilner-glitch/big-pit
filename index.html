@@ -1841,13 +1841,14 @@ $('bStatsX').onclick=()=>{sfx.click();show('menu');};
 /* install as an app: Android/Chrome gets the real install window, iPhone gets the steps */
 let instEv=null;const APPMODE=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function instBtn(){$('bInstall').style.display=!APPMODE&&(instEv||IOS)?'':'none';}
+const FRAMED=(()=>{try{return window.top!==window;}catch(e){return true;}})();
+function instBtn(){$('bInstall').style.display=!APPMODE&&!FRAMED&&(instEv||IOS)?'':'none';}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instBtn();});
 addEventListener('appinstalled',()=>{instEv=null;instBtn();toast('המשחק הותקן! פותחים אותו מהאייקון');});
 $('bInstall').onclick=async()=>{aInit();sfx.click();if(instEv){const ev=instEv;instEv=null;ev.prompt();try{await ev.userChoice;}catch(e){}instBtn();}else show('inst');};
 $('bInstX').onclick=()=>{sfx.click();show('menu');};
 instBtn();
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+if('serviceWorker' in navigator&&!FRAMED&&(location.protocol==='https:'||location.hostname==='localhost'))try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
 function renderStats(){const s=S.st,m=Math.floor(s.time/60),h=Math.floor(m/60),C=S.cards||{},cards=CARD_ORDER.filter(i=>C[i]).length;
  const rows=[[s.jumps,'קפיצות'],[S.best+' מ׳','העומק הכי גדול'],[s.coins,'מטבעות שנאספו'],[s.bestRun,'הכי הרבה מטבעות בקפיצה אחת'],[h?h+':'+String(m%60).padStart(2,'0')+' ש׳':m+' דק׳','זמן משחק'],[s.bosses,'בוסים שהובסו'],[cards+' / '+CARD_ORDER.length,'קלפי בוסים'],[s.spins,'סיבובי התחמקות'],[s.powers,'פעמים כוח מיוחד'],[s.falls,'פעמים נפלת']];
  $('stGrid').replaceChildren(...rows.map(([v,l])=>{const d=document.createElement('div');d.className='st';const b=document.createElement('b');cnt(b,v);const sp=document.createElement('span');sp.textContent=l;d.append(b,sp);return d;}));}

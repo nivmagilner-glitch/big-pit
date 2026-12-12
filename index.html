@@ -189,6 +189,18 @@ body.cine #bars i{height:12vh}
 .btn.sm{font-size:13px;padding:6px 10px;min-height:40px;box-shadow:0 3px 0 #1b0f33}
 .btn.green{background:linear-gradient(#4ade80,#16a34a);color:#06280f;box-shadow:0 3px 0 #0b5a26}
 #bInstall{grid-column:1;justify-self:start}#bA11y{grid-column:2}#bWipe{grid-column:3;justify-self:end}
+.wipe.dim{background:rgba(12,6,22,.85)}
+.wbox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.bin{width:min(56vw,240px);height:auto;filter:drop-shadow(0 8px 0 #120a22)}
+.wq{font-size:22px;font-weight:900;color:#fff;margin:0;text-shadow:0 2px 0 #120a22}
+.wrow{display:flex;gap:28px}
+.wbtn{width:110px;height:110px;border-radius:50%;border:4px solid #120a22;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #120a22}
+.wbtn svg{width:64px;height:64px}
+.wbtn.yes{background:#22c55e}.wbtn.no{background:#ef4444}
+.wbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #120a22}
+.wbtn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.ov.on .bin .lid{animation:lid 1.2s ease-in-out infinite;transform-origin:20% 100%;transform-box:fill-box}.ov.on .wbtn{animation:btnIn .45s cubic-bezier(.2,1.5,.4,1) backwards}.ov.on .wbtn.no{animation-delay:.08s}}
+@keyframes lid{50%{transform:rotate(-14deg) translateY(-6px)}}
 .acol{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .mgrid.ic3{grid-template-columns:repeat(3,minmax(0,1fr))}.mgrid.ic4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .btn.ib{min-height:66px;padding:6px;display:flex;align-items:center;justify-content:center}
@@ -222,7 +234,14 @@ body.cine #bars i{height:12vh}
   <p id="mWins" class="help"></p>
   <div class="prow"><button id="bPlay" class="btn big">קפיצה!</button><button id="bW2" class="btn" style="display:none;background:linear-gradient(#ff7a40,#c0301a);color:#fff">למנהרה המסוכנת</button></div>
   <div class="mgrid ic4"><button id="bShop" class="btn alt ib" aria-label="חנות" title="חנות"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 8h6l5 22h22l5-15H13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="38" r="4" fill="#ffc93c"/><circle cx="34" cy="38" r="4" fill="#ffc93c"/><path d="M17 20h20" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg></button><button id="bCards" class="btn alt ib" aria-label="קלפי בוסים" title="קלפי בוסים"><span class="cardic"><img id="cardImg" alt=""></span></button><button id="bStats" class="btn alt ib" aria-label="סטטיסטיקות" title="סטטיסטיקות"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="#ffc93c" stroke="#8a5200" stroke-width="2"/><path d="M14 10H7c0 8 4 11 8 11M34 10h7c0 8-4 11-8 11" fill="none" stroke="#ffc93c" stroke-width="3.5"/><path d="M21 28h6v6h-6z" fill="#ffc93c"/><path d="M14 36h20v6H14z" fill="#ffc93c" stroke="#8a5200" stroke-width="2"/><path d="m24 11 2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#fff"/></svg></button><button id="bTrain" class="btn alt ib" aria-label="אימון" title="אימון"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 3 18l21 10 21-10z" fill="#ffc93c" stroke="#8a5200" stroke-width="2" stroke-linejoin="round"/><path d="M12 23v9c0 4 6 7 12 7s12-3 12-7v-9l-12 6z" fill="#fff"/><path d="M42 19v12" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="33" r="3" fill="#ff4d6d"/></svg></button></div>
-  <div class="mbar"><button id="bInstall" class="btn sm green" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>התקנה</button><button id="bA11y" class="btn ghost sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>נגישות</button><button id="bWipe" class="btn ghost sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>איפוס</button></div>
+  <div class="mbar"><button id="bInstall" class="btn sm green" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>התקנה</button><button id="bA11y" class="btn ghost sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>נגישות</button><button id="bWipe" class="btn ghost sm" aria-label="איפוס משחק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 6l1 14h10l1-14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10v6M14 10v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>איפוס</button></div>
+ </div>
+</div>
+<div id="wipe" class="ov dim wipe">
+ <div class="wbox">
+  <svg class="bin" viewBox="0 0 120 140" aria-hidden="true"><g class="lid"><rect x="18" y="22" width="84" height="12" rx="5" fill="#9aa3b5" stroke="#120a22" stroke-width="4"/><path d="M48 22v-8a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v8" fill="none" stroke="#120a22" stroke-width="4"/></g><path d="M24 40h72l-7 88a8 8 0 0 1-8 7H39a8 8 0 0 1-8-7z" fill="#c7cede" stroke="#120a22" stroke-width="4" stroke-linejoin="round"/><path d="M46 56v62M60 56v62M74 56v62" stroke="#7b8498" stroke-width="6" stroke-linecap="round"/></svg>
+  <p class="wq">למחוק הכל ולהתחיל מההתחלה?</p>
+  <div class="wrow"><button id="bWipeYes" class="wbtn yes" aria-label="כן, למחוק הכל"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 34l12 12 24-28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="bWipeNo" class="wbtn no" aria-label="לא, ביטול"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 18l28 28M46 18 18 46" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button></div>
  </div>
 </div>
 <div id="a11y" class="ov dim">
@@ -1864,7 +1883,7 @@ function onLand(){const d=D,th=d.th,U=d.U,F=d.F;try{vib(th>=3?400:120);}catch(e)
  if(th===4){setTimeout(()=>{sfx.boom();sfx.bossHit();d.shake=.7;flash(.5,'#ff8af0');burst(V(0,F+2,0),0xff4fd8,50,14,1.4);burst(V(0,F+2,0),0x5ef0ff,30,10,1.2,TX.star);try{vib(350);}catch(e){}},850);}}
 
 /* ================= flow & UI ================= */
-const ovs=['menu','shop','over','pause','cards','stats','inst','a11y'];
+const ovs=['menu','shop','over','pause','cards','stats','inst','a11y','wipe'];
 function show(id){ovs.forEach(o=>$(o).classList.toggle('on',o===id));}
 function refreshMenu(){$('mCoins').textContent=S.coins;$('mBest').textContent=S.best;$('bSnd').textContent='צליל: '+(S.mute?'כבוי':'פועל');vibTxt();
  misInit();$('mMis').innerHTML='<b>משימות</b>'+S.ms.map(m=>{const tg=misTarget(m.id,S.ml[m.id]||0);return`<div class="mi"><span class="rw"><span class="coinI"></span>${misReward(m.id)}</span>${misText(m.id)} (${Math.min(Math.floor(m.p),tg)}/${tg})<div class="bar"><i style="width:${Math.min(100,m.p/tg*100)}%"></i></div></div>`;}).join('');
@@ -1892,8 +1911,10 @@ $('bTrain').onclick=()=>{aInit();sfx.click();const t=S.tut;S.tut=0;beginPlay(nul
 $('bCards').onclick=()=>{aInit();sfx.click();show('cards');renderCards();};
 $('bCardsX').onclick=()=>{sfx.click();show('menu');};
 let wipeT=0;const RST_ICON="<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5\" stroke=\"currentColor\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
-$('bWipe').onclick=()=>{const b=$('bWipe');sfx.click();if(!b.dataset.sure){b.dataset.sure=1;b.innerHTML=RST_ICON+'בטוח?';clearTimeout(wipeT);wipeT=setTimeout(()=>{delete b.dataset.sure;b.innerHTML=RST_ICON+'איפוס';},3000);return;}
- clearTimeout(wipeT);delete b.dataset.sure;b.innerHTML=RST_ICON+'איפוס';try{localStorage.removeItem(KEY);}catch(e){}S=JSON.parse(JSON.stringify(DEF));S.cards={};misInit();stInit();lastC=0;store();for(const k in prvCache)delete prvCache[k];refreshMenu();toast('ההתקדמות אופסה — מתחילים מחדש!');};
+$('bWipe').onclick=()=>{aInit();sfx.click();show('wipe');};
+$('bWipeNo').onclick=()=>{sfx.click();show('menu');};
+$('wipe').onclick=e=>{if(e.target.id==='wipe'){sfx.click();show('menu');}};
+$('bWipeYes').onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}S=JSON.parse(JSON.stringify(DEF));S.cards={};misInit();stInit();lastC=0;store();for(const k in prvCache)if(k!=='boss0')delete prvCache[k];refreshMenu();show('menu');sfx.boom();toast('ההתקדמות אופסה — מתחילים מחדש!');};
 function toggleSnd(){S.mute=!S.mute;store();aInit();if(A.m)A.m.gain.value=S.mute?0:.7;refreshMenu();$('bPSnd').textContent='צליל: '+(S.mute?'כבוי':'פועל');}
 $('bSnd').onclick=toggleSnd;$('bPSnd').onclick=toggleSnd;
 function vibTxt(){const t='רטט: '+(S.vib===false?'כבוי':'פועל'),on=!!navigator.vibrate;for(const id of['bVib','bPVib']){const b=$(id);b.textContent=t;b.style.display=on?'':'none';}}

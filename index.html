@@ -1287,8 +1287,8 @@ function spawnObstacle(y){const g=G,seg=Math.min(g.bi,4);
  const pool=[['rock','rock','rock','slab','spikes','beam','spikes','mine','rock'],['cart','mine','fan','fire','slab','rock','beam','spikes','cart'],['bat','fan','slab','mine','spikes','rock','fire','bat'],['ice','ice','slab','spikes','fan','bat','mine','ice'],['crys','crys','slab','spikes','fire','fan','mine','bat']][seg];
  let k=pick(G.w2?(G.w===4?['slab','slab','slab','block','spikes','fire','bat','rock','mine','fan']:G.w===3?['rock','spikes','fire','fan','mine','bat','ice','crys','cart','beam','block','slab','slab','beam']:['rock','spikes','fire','fan','mine','bat','ice','crys','cart','beam','block','block','slab']):pool);
  if(k==='block'){if(g.obs.some(o=>o.k==='fall'||(o.blk&&o.y<y+45)))k='rock';else{const m=buildSlab([],0x5a2a20,0xff6030),wg=new T.Group();m.add(wg);for(const r of[.7,-.7]){const x2=B_(wg,matC(0xff2020,{emissive:0xff0000,emissiveIntensity:2}),7,.3,.8,0,.6,0);x2.rotation.y=r;}const gl=spr(TX.glow,0xff2020,12,true);gl.position.y=1;wg.add(gl);addObj(g.obs,{k:'slab',blk:1,m,x:0,y,z:0,holes:[],big:1});g.nextObs-=9;return;}}if((k==='slab'||k==='fan'||k==='spikes'||k==='fire')&&g.obs.some(o=>o.k==='fall'))k='rock';
- if(k==='slab'){const n=Math.random()<.45?2:1,holes=[];for(let t=0;t<60&&holes.length<n;t++){const r=rnd(2.7,3.4)-seg*.08,[x,z]=randXZ(PR-r-.8);if(holes.every(h=>Math.hypot(h.x-x,h.z-z)>h.r+r+1.5))holes.push({x,z,r});}
-  addObj(g.obs,{k,m:G.w===4?jawSlab(holes):buildSlab(holes,SLABC[seg],THEMES[seg].light),x:0,y,z:0,holes,big:1});g.nextObs-=7;return;}
+ if(k==='slab'){const ez=G.w2?0:seg===0?2:seg===1?1:0,n=Math.random()<[.45,.6,.8][ez]?2:1,holes=[];for(let t=0;t<60&&holes.length<n;t++){const r=rnd(2.7,3.4)-seg*.08+ez*.4,[x,z]=randXZ(PR-r-.8);if(holes.every(h=>Math.hypot(h.x-x,h.z-z)>h.r+r+1.5-ez*.5))holes.push({x,z,r});}
+  addObj(g.obs,{k,m:G.w===4?jawSlab(holes):buildSlab(holes,SLABC[seg],THEMES[seg].light),x:0,y,z:0,holes,mg:.4-ez*.15,big:1});g.nextObs-=7;return;}
  if(k==='spikes'){const A=rnd(0,TAU),n=Math.floor(rnd(3,6)),sp=[];for(let i=0;i<n;i++)sp.push({a:A+rnd(-1,1),len:rnd(3.5,7),r:rnd(.6,1.1),y:rnd(-1.5,1.5)});
   const mt=seg===3?OBM.ice:seg===4?matC(0xc87ff0,{emissive:0x501070,roughness:.2}):matC(0x6b5a4a);addObj(g.obs,{k,m:buildSpikes(sp,mt),x:0,y,z:0,sp,big:1});return;}
  if(k==='fan'){const n=Math.random()<.5?2:3;addObj(g.obs,{k,m:buildFan(n),x:0,y,z:0,n,ang:rnd(0,TAU),w:rnd(.7,1.2)*pick([-1,1])*(1+seg*.08),big:1});g.nextObs-=6;return;}
@@ -1641,7 +1641,7 @@ function updPlay(dt){
   if(o.gone||g.dead)continue;
   let hit=false;
   if(o.k==='beam'){if(Math.abs(o.y-g.py)<o.r+.4){const rx=g.px-o.x,rz=g.pz-o.z,al=rx*o.dx+rz*o.dz;if(Math.hypot(rx-al*o.dx,rz-al*o.dz)<1.05)hit=true;}}
-  else if(o.k==='slab'){if(!o.hitDone&&Math.abs(o.y-g.py)<1.05&&!o.holes.some(h=>Math.hypot(g.px-h.x,g.pz-h.z)<h.r-.4))hit=true;if(!o.hitDone&&!o.passed&&o.y>g.py+1.2){o.passed=1;g.coins+=3;S.coins+=3;g.en=Math.min(100,g.en+5);mProg('slab',1);sfx.gem();popAt(player.position,'מושלם! +3','#7dffb0',26);}}
+  else if(o.k==='slab'){if(!o.hitDone&&Math.abs(o.y-g.py)<1.05&&!o.holes.some(h=>Math.hypot(g.px-h.x,g.pz-h.z)<h.r-(o.mg??.4)))hit=true;if(!o.hitDone&&!o.passed&&o.y>g.py+1.2){o.passed=1;g.coins+=3;S.coins+=3;g.en=Math.min(100,g.en+5);mProg('slab',1);sfx.gem();popAt(player.position,'מושלם! +3','#7dffb0',26);}}
   else if(o.k==='spikes'){if(!o.hitDone&&Math.abs(o.y-g.py)<2.6)for(const q of o.sp){const bx=Math.cos(q.a)*(PR+.4),bz=Math.sin(q.a)*(PR+.4),dx=-Math.cos(q.a),dz=-Math.sin(q.a),L=q.len+.6,t2=(g.px-bx)*dx+(g.pz-bz)*dz;if(t2<0||t2>L)continue;const rad=q.r*(1-t2/L),pd=Math.hypot(g.px-bx-dx*t2,g.pz-bz-dz*t2);if(pd<rad+.35&&Math.abs(o.y+q.y-g.py)<rad+.45){hit=true;break;}}}
   else if(o.k==='fan'){if(Math.abs(o.y-g.py)<.8){if(Math.hypot(g.px,g.pz)<1.5)hit=true;else for(let k=0;k<o.n;k++){const th2=o.ang+k*Math.PI/o.n;if(Math.abs(g.px*Math.sin(th2)+g.pz*Math.cos(th2))<.85){hit=true;break;}}}}
   else if(o.k==='fire'){if(o.on>.6&&Math.abs(o.y-g.py)<2){const bx=Math.cos(o.a)*(PR+.2),bz=Math.sin(o.a)*(PR+.2),dx=-Math.cos(o.a),dz=-Math.sin(o.a),L=7.5,t2=(g.px-bx)*dx+(g.pz-bz)*dz;if(t2>0&&t2<L){const rad=.35+1.15*t2/L,pd=Math.hypot(g.px-bx-dx*t2,g.pz-bz-dz*t2);if(pd<rad+.3&&Math.abs(o.y-g.py)<rad+.4)hit=true;}}}
@@ -2062,8 +2062,8 @@ const KM={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'l',KeyD:'
 addEventListener('keydown',e=>{const c=e.code;if(KM[c]){keys[KM[c]]=1;e.preventDefault();}if(c==='Escape'||c==='KeyP'){if(mode==='play')$('bPause').click();else if(mode==='paused')$('bRes').click();}if((c==='Space'||c==='Enter'||c==='NumpadEnter')&&mode==='intro'&&I&&I.t>.4)beginPlay(null);else if(c==='Space'&&mode==='play'){dodge();e.preventDefault();}else if(c==='KeyE'&&mode==='play')power();});
 addEventListener('keyup',e=>{if(KM[e.code])keys[KM[e.code]]=0;});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=0;});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){store();if(mode==='play')$('bPause').click();}});
-addEventListener('pagehide',store);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){store();if(mode==='play')$('bPause').click();try{A.c&&A.c.suspend();}catch(e){}}else{try{A.c&&A.c.state==='suspended'&&A.c.resume();}catch(e){}}});
+addEventListener('pagehide',()=>{store();try{A.c&&A.c.suspend();}catch(e){}});
 
 /* ================= loop ================= */
 let last=performance.now(),clockT=0,lastC=0;
